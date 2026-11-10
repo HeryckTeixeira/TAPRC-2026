@@ -1,3 +1,13 @@
-com/function/TimerTriggerJava1.class
-com/function/TimerTriggerJava2.class
+com/function/ExtractChamadoStatusHistorico.class
 com/function/HttpTriggerJava1.class
+com/function/ExtractSla.class
+com/function/ExtractSolicitante.class
+com/function/ExtractCsatAvaliacao.class
+com/function/ExtractFila.class
+com/function/ExtractClienteOrganizacao.class
+com/function/TimerTriggerJava2.class
+com/function/ExtractChamado.class
+com/function/TimerTriggerJava1.class
+com/function/ExtractAnalista.class
+com/function/ExtractChamadoSla.class
+com/function/ExtractCategoria.class
