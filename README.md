@@ -5,7 +5,7 @@ Este repositório contém a implementação das Azure Functions solicitadas na a
 ## Equipe
 
 * Fernanda Lemes de Souza
-* Héryck Texeira de Souza - [[HeryckTeixeira.github.com](https://github.com/HeryckTeixeira)]
+* Héryck Teixeira de Souza - [[HeryckTeixeira.github.com](https://github.com/HeryckTeixeira)]
 
 ---
 
@@ -49,4 +49,8 @@ Função baseada em tempo que atua como cliente HTTP para outra Azure Function.
 </details>
 
 ### Dashboard PowerBI
+
+![Visão Geral](docs/dashboard/01-visao-geral.png)
+![Fila, Cliente e Analista](docs/dashboard/02-fila-cliente-analista.png)
+![SLA e Satisfação](docs/dashboard/03-sla-satisfacao.png)
 
