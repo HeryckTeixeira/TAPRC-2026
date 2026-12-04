@@ -3,9 +3,19 @@
   "Values": {
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     "FUNCTIONS_WORKER_RUNTIME": "java",
-    "HOST": "X",
-    "DATABASE": "X",
-    "DB_USER": "X",
-    "DB_PASSWORD": "X"
+
+    "HOST": "servidor-origem.database.windows.net",
+    "DATABASE": "banco-origem",
+    "DB_USER": "usuario-origem",
+    "DB_PASSWORD": "senha-origem",
+
+    "DEST_HOST": "servidor-destino.database.windows.net",
+    "DEST_DATABASE": "banco-destino",
+    "DEST_USER": "usuario-destino",
+    "DEST_PASSWORD": "senha-destino",
+    "DEST_SCHEMA": "itsm",
+
+    "BRONZE_STORAGE_CONNECTION": "UseDevelopmentStorage=true",
+    "BRONZE_CONTAINER": "bronze"
   }
 }
