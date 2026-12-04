@@ -1,0 +1,11 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "java",
+    "HOST": "X",
+    "DATABASE": "X",
+    "DB_USER": "X",
+    "DB_PASSWORD": "X"
+  }
+}

@@ -2,6 +2,10 @@
   "IsEncrypted": false,
   "Values": {
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
-    "FUNCTIONS_WORKER_RUNTIME": "java"
+    "FUNCTIONS_WORKER_RUNTIME": "java",
+    "HOST": "sv-univille-ca.database.windows.net",
+    "DATABASE": "db-univille",
+    "DB_USER": "usr_read_itsm08",
+    "DB_PASSWORD": "mJtm1ykno#0=rTPrK#B"
   }
 }
