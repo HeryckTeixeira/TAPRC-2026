@@ -1,0 +1,56 @@
+name: CD
+
+# Deploy das Azure Functions sempre que a main recebe codigo (ou manualmente).
+# O deploy so roda se o CI (lint, formatacao, imports e testes) passar.
+#
+# Configurar no GitHub (Settings > Secrets and variables > Actions):
+#   Secret   AZURE_FUNCTIONAPP_PUBLISH_PROFILE  conteudo do "Get publish profile" da Function App
+#   Variable AZURE_FUNCTIONAPP_NAME             nome da Function App no Azure
+#   Variable AZURE_FUNCTIONAPP_SKU              "flexconsumption" se o plano for Flex Consumption
+#                                               (deixe sem criar para os demais planos)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    name: Deploy na Azure Function App
+    needs: ci
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Baixar pacote gerado no CI
+        uses: actions/download-artifact@v4
+        with:
+          name: functions-package
+          path: azure-functions
+
+      - name: Localizar pasta do pacote
+        id: pacote
+        run: |
+          pasta=$(find azure-functions -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          test -n "$pasta" || { echo "Pacote das Functions nao encontrado"; exit 1; }
+          # local.settings.json e so para desenvolvimento local; nunca vai para o Azure
+          rm -f "$pasta/local.settings.json"
+          echo "path=$pasta" >> "$GITHUB_OUTPUT"
+          ls "$pasta"
+
+      - name: Deploy
+        uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ vars.AZURE_FUNCTIONAPP_NAME }}
+          package: ${{ steps.pacote.outputs.path }}
+          publish-profile: ${{ secrets.AZURE_FUNCTIONAPP_PUBLISH_PROFILE }}
+          sku: ${{ vars.AZURE_FUNCTIONAPP_SKU }}

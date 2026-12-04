@@ -1,1 +1,16 @@
+# Configuracao local (contem credenciais)
 local.settings.json
+
+# Build do Maven
+target/
+
+# Dados do emulador Azurite
+azurite-data/
+__azurite_db_*
+__blobstorage__/
+__queuestorage__/
+
+# IDE / SO
+.idea/
+*.iml
+.DS_Store

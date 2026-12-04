@@ -1,60 +1,18 @@
 package com.function;
 
-import java.sql.*;
-import java.time.*;
-import com.microsoft.azure.functions.annotation.*;
-import com.microsoft.azure.functions.*;
+import com.function.etl.Extrator;
+import com.function.etl.Tabela;
+import com.microsoft.azure.functions.ExecutionContext;
+import com.microsoft.azure.functions.annotation.FunctionName;
+import com.microsoft.azure.functions.annotation.TimerTrigger;
 
+/** Extrai itsm.fila do banco de origem para o container bronze, uma vez ao dia. */
 public class ExtractFila {
 
-    @FunctionName("ExtractFila")
-    public void run(
-        @TimerTrigger(name = "myTimer", schedule = "0 * * * * *") String timerInfo,
-        final ExecutionContext context
-    ) {
-        context.getLogger().info("tabela fila - " + LocalDateTime.now());
-
-        String server   = System.getenv("HOST");
-        String database = System.getenv("DATABASE");
-        String user     = System.getenv("DB_USER");
-        String password = System.getenv("DB_PASSWORD");
-
-        if (server == null || database == null || user == null || password == null) {
-            context.getLogger().severe("Defina HOST, DATABASE, DB_USER e DB_PASSWORD");
-            return;
-        }
-
-        context.getLogger().info("servidor=" + server + ", banco=" + database + ", usuario=" + user);
-
-        String url = "jdbc:sqlserver://" + server + ":1433;"
-                + "database=" + database + ";"
-                + "encrypt=true;"
-                + "trustServerCertificate=false;"
-                + "loginTimeout=30;";
-
-        String query = "SELECT * FROM itsm.fila";
-
-        try (Connection conn = DriverManager.getConnection(url, user, password);
-             Statement st = conn.createStatement();
-             ResultSet rs = st.executeQuery(query)) {
-
-            ResultSetMetaData meta = rs.getMetaData();
-            int colunas = meta.getColumnCount();
-            int linhas = 0;
-
-            while (rs.next()) {
-                StringBuilder sb = new StringBuilder("Fila ->");
-                for (int i = 1; i <= colunas; i++) {
-                    sb.append(" ").append(meta.getColumnName(i)).append("=").append(rs.getObject(i));
-                }
-                context.getLogger().info(sb.toString());
-                linhas++;
-            }
-            context.getLogger().info("Total de registros lidos: " + linhas);
-
-        } catch (SQLException e) {
-            context.getLogger().severe("Erro ao ler itsm.fila: " + e.getMessage());
-            throw new RuntimeException(e);
-        }
-    }
+  @FunctionName("ExtractFila")
+  public void run(
+      @TimerTrigger(name = "timerInfo", schedule = Agenda.EXTRACAO) String timerInfo,
+      final ExecutionContext context) {
+    Extrator.extrair(Tabela.FILA, context.getLogger());
+  }
 }
